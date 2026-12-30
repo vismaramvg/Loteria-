@@ -11,7 +11,7 @@
     }
 
     :root {
-      --cor-principal: #209869;
+      --cor-principal: #209869; /* Verde Mega-Sena */
       --cor-hover: #177a53;
     }
 
@@ -31,7 +31,7 @@
       padding: 28px;
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 440px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       text-align: center;
     }
@@ -39,6 +39,7 @@
     h1 {
       margin: 0 0 6px;
       font-size: 1.5rem;
+      color: #f8fafc;
     }
 
     .subtitulo {
@@ -51,7 +52,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .btn-jogo {
@@ -63,6 +64,7 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
     .btn-jogo.ativo-mega {
@@ -77,12 +79,6 @@
       color: #fff;
     }
 
-    .acoes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .btn-gerar {
       width: 100%;
       padding: 14px;
@@ -90,33 +86,18 @@
       border-radius: 10px;
       background-color: var(--cor-principal);
       color: #fff;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background-color 0.2s;
     }
 
     .btn-gerar:hover {
       background-color: var(--cor-hover);
     }
 
-    .btn-simular {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-simular:hover {
-      background-color: #334155;
-    }
-
     .resultado {
-      margin-top: 22px;
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -135,49 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .resumo-sim {
-      margin-top: 18px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      text-align: left;
-    }
-
-    .tabela-freq {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 8px;
-      text-align: left;
-    }
-
-    .item-freq {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-    }
-
-    .item-topo {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .barra-fundo {
-      width: 100%;
-      height: 6px;
-      background-color: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .barra-valor {
-      height: 100%;
-      background-color: var(--cor-principal);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
@@ -191,19 +130,27 @@
       <button class="btn-jogo" id="btnLoto" onclick="selecionarJogo('loto')">Lotofácil</button>
     </div>
 
-    <div class="acoes">
-      <button class="btn-gerar" onclick="gerar()">Gerar Números</button>
-      <button class="btn-simular" onclick="simular10000()">Simular 10.000x</button>
-    </div>
+    <button class="btn-gerar" onclick="gerar()">Gerar Números</button>
 
     <div class="resultado" id="resultado"></div>
-    <div id="simulacao"></div>
   </div>
 
   <script>
     const jogos = {
-      mega: { nome: 'Mega-Sena', max: 60, qtd: 6, cor: '#209869', hover: '#177a53' },
-      loto: { nome: 'Lotofácil', max: 25, qtd: 15, cor: '#930089', hover: '#73006b' }
+      mega: {
+        nome: 'Mega-Sena',
+        max: 60,
+        qtd: 6,
+        cor: '#209869',
+        hover: '#177a53'
+      },
+      loto: {
+        nome: 'Lotofácil',
+        max: 25,
+        qtd: 15,
+        cor: '#930089',
+        hover: '#73006b'
+      }
     };
 
     let jogoAtual = 'mega';
@@ -220,15 +167,6 @@
 
       document.getElementById('info').textContent = `${config.nome}: ${config.qtd} números de 01 a ${config.max}`;
       document.getElementById('resultado').innerHTML = '';
-      document.getElementById('simulacao').innerHTML = '';
-    }
-
-    function sortearJogo(max, qtd) {
-      const sorteados = new Set();
-      while (sorteados.size < qtd) {
-        sorteados.add(Math.floor(Math.random() * max) + 1);
-      }
-      return Array.from(sorteados).sort((a, b) => a - b);
     }
 
     function gerar() {
@@ -236,61 +174,20 @@
       const container = document.getElementById('resultado');
       container.innerHTML = '';
 
-      const ordenados = sortearJogo(config.max, config.qtd);
+      const sorteados = new Set();
+      while (sorteados.size < config.qtd) {
+        const num = Math.floor(Math.random() * config.max) + 1;
+        sorteados.add(num);
+      }
+
+      const ordenados = Array.from(sorteados).sort((a, b) => a - b);
+
       ordenados.forEach(n => {
         const el = document.createElement('div');
         el.className = 'bola';
         el.textContent = String(n).padStart(2, '0');
         container.appendChild(el);
       });
-    }
-
-    function simular10000() {
-      const totalRodadas = 10000;
-      const config = jogos[jogoAtual];
-      const contagem = new Array(config.max + 1).fill(0);
-
-      for (let r = 0; r < totalRodadas; r++) {
-        const jogo = sortearJogo(config.max, config.qtd);
-        for (const num of jogo) {
-          contagem[num]++;
-        }
-      }
-
-      const mediaEsperada = (totalRodadas * config.qtd) / config.max;
-      const lista = [];
-      for (let n = 1; n <= config.max; n++) {
-        lista.push({ numero: n, vezes: contagem[n] });
-      }
-      lista.sort((a, b) => b.vezes - a.vezes || a.numero - b.numero);
-
-      const maxVezes = lista[0].vezes || 1;
-      const simContainer = document.getElementById('simulacao');
-
-      const cardsHtml = lista.map(({ numero, vezes }) => {
-        const pct = ((vezes / totalRodadas) * 100).toFixed(1);
-        const largura = ((vezes / maxVezes) * 100).toFixed(1);
-        return `
-          <div class="item-freq">
-            <div class="item-topo">
-              <span>${String(numero).padStart(2, '0')}</span>
-              <span>${vezes} (${pct}%)</span>
-            </div>
-            <div class="barra-fundo">
-              <div class="barra-valor" style="width: ${largura}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      simContainer.innerHTML = `
-        <div class="resumo-sim">
-          <strong>${config.nome} — ${totalRodadas.toLocaleString('pt-BR')} jogos</strong><br>
-          Média teórica por número: <strong>${mediaEsperada.toFixed(0)}</strong> aparições
-          (${((config.qtd / config.max) * 100).toFixed(1)}% dos jogos).
-        </div>
-        <div class="tabela-freq">${cardsHtml}</div>
-      `;
     }
   </script>
 </body>
